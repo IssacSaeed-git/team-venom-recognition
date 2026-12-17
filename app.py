@@ -41,10 +41,13 @@ with st.sidebar:
     algorithm = st.radio("Algorithm", ["KNN", "SVM", "K-Means", "Compare All"],
                          index=3, label_visibility="collapsed")
     st.markdown("### 3 · Data source")
-    source = st.radio("Data source", ["Real dataset folder", "DEMO (synthetic preview)"],
-                      index=1 if st.query_params.get("demo") == "1" else 0,
+    source = st.radio("Data source",
+                      ["Real dataset folder", "Download from Kaggle",
+                       "DEMO (synthetic preview)"],
+                      index=2 if st.query_params.get("demo") == "1" else 0,
                       label_visibility="collapsed")
     demo = source.startswith("DEMO")
+    from_kaggle = source == "Download from Kaggle"
     st.markdown("### 4 · Feature source")
     if ds_key == "tomato":
         st.caption("Classical HSV + LBP features (best for tomato leaves).")
@@ -70,13 +73,16 @@ with st.sidebar:
                        "once or placed in models/; if unavailable the app "
                        "falls back to the frozen route automatically.")
     folder = st.text_input("Dataset folder", DATASETS[ds_key]["folder"], disabled=demo)
-    if not demo:
+    if from_kaggle:
         _root = BASE / folder if not Path(folder).is_absolute() else Path(folder)
-        if not scan_folder(_root):
+        if scan_folder(_root):
+            st.caption("✅ Dataset already downloaded in the folder — "
+                       "press Train & Compare.")
+        else:
             _sizes = {"flowers": "~225MB", "tomato": "~2GB", "birds": "~2.8GB"}
-            st.caption(f"Folder is empty. Download this dataset straight "
-                       f"from Kaggle ({_sizes[ds_key]}, internet needed once); "
-                       f"it is organised into the folder automatically.")
+            st.caption(f"Download this dataset straight from Kaggle "
+                       f"({_sizes[ds_key]}, internet needed once); it is "
+                       f"organised into the folder automatically.")
             if st.button("⬇️ Download dataset from Kaggle"):
                 with st.spinner("Downloading from Kaggle and organising "
                                 "the folders — this can take a while…"):
@@ -421,8 +427,9 @@ else:
     st.subheader("▶ Start here — 3 steps")
     st.markdown(
         "1. **Pick the dataset and algorithm** in the sidebar (left).\n"
-        "2. **Pick the data source:** `DEMO (synthetic preview)` to try the interface now, "
-        "or `Real dataset folder` after putting images in the folder shown above.\n"
+        "2. **Pick the data source:** `Real dataset folder` if the images are already "
+        "on this computer, `Download from Kaggle` to fetch them automatically, "
+        "or `DEMO (synthetic preview)` to try the interface now.\n"
         "3. **Press ▶ Train & Compare** in the sidebar. Choosing alone shows no results — "
         "metrics, charts, upload and camera all appear after training finishes."
     )

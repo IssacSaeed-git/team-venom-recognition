@@ -136,10 +136,11 @@ this order:
    `birds_resnet50_finetune_best_slim.pt` is also accepted — either
    way it must pass the size + SHA-256 check, so the older v1
    weights file will not be used), or
-2. a one-time download from the `VENOM_FINETUNE_WEIGHTS_URL`
-   environment variable (or the `WEIGHTS_URL` constant in
-   `src/resnet.py` — the team will paste the GitHub Release URL there
-   when published), cached into `models/` after a size + SHA-256 check.
+2. a one-time download from the GitHub Release
+   (https://github.com/IssacSaeed-git/team-venom-recognition/releases/tag/v1.0),
+   cached into `models/` after a size + SHA-256 check. The
+   `VENOM_FINETUNE_WEIGHTS_URL` environment variable can override the
+   download URL if needed.
 3. If the weights are unavailable or the download fails, the app
    shows a warning and **falls back to the frozen ResNet50 route**
    automatically — it never crashes. The head also only activates for

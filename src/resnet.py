@@ -29,9 +29,10 @@ _FT_MODEL = None
 _FT_META = None
 
 # --- optional birds fine-tuned weights (hosted OUTSIDE the ZIP) ---
-# Paste the team's GitHub Release asset URL here when it is published,
-# or set the VENOM_FINETUNE_WEIGHTS_URL environment variable instead.
-WEIGHTS_URL = ""
+# GitHub Release asset URL (v1.0); override with the
+# VENOM_FINETUNE_WEIGHTS_URL environment variable if needed.
+WEIGHTS_URL = ("https://github.com/IssacSaeed-git/team-venom-recognition/"
+               "releases/download/v1.0/birds_resnet50_finetune_best_slim_v2.pt")
 FINETUNE_FILENAME = "birds_resnet50_finetune_best_slim_v2.pt"
 # The same v2 file under the earlier canonical name is also accepted
 # locally; both names must pass the v2 size + SHA-256 check below, so an

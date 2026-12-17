@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+data/*/
+!data/*/.gitkeep
+*.pkl
+*.joblib
+.streamlit/secrets.toml
+.feature_cache/
+models/*.pt

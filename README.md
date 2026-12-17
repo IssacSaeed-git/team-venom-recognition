@@ -53,7 +53,14 @@ source with a warning, and you can also select Classical manually.
 Classical results are much lower on Flowers/Birds (see table), so it is
 a safety net, not the main route.
 
-## Datasets (download separately — not included in the ZIP)
+## Datasets (not included in the ZIP — one-click Kaggle download)
+
+When the selected dataset folder is empty, the sidebar shows a
+**⬇️ Download dataset from Kaggle** button. It downloads the dataset
+from Kaggle (flowers ~225MB, tomato ~2GB, birds ~2.8GB; internet
+needed once) and organises it into the folder automatically — tomato
+keeps the colour images, first 400 per class; birds keeps the first
+150 species. Manual download from the links below also works.
 
 | Dataset | Source | Put images in |
 |---|---|---|

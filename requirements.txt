@@ -9,3 +9,4 @@ seaborn>=0.13
 tabulate>=0.9
 torch>=2.2
 torchvision>=0.17
+kagglehub>=0.3

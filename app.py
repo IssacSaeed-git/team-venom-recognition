@@ -17,6 +17,7 @@ from PIL import Image
 
 from src.clustering import cluster_of, run_kmeans
 from src.datasets import DATASETS, DISEASE_INFO, class_counts, demo_data, demo_feature_from_image, load_images, scan_folder
+from src.download import download_from_kaggle
 from src.features import EXTRACTORS, FEATURE_NOTES, extract_batch, yellow_brown_share
 from src.models import (predict_topk, predict_topk_flip, recommend,
                         similar_samples, split_first, train_classifiers)
@@ -69,6 +70,23 @@ with st.sidebar:
                        "once or placed in models/; if unavailable the app "
                        "falls back to the frozen route automatically.")
     folder = st.text_input("Dataset folder", DATASETS[ds_key]["folder"], disabled=demo)
+    if not demo:
+        _root = BASE / folder if not Path(folder).is_absolute() else Path(folder)
+        if not scan_folder(_root):
+            _sizes = {"flowers": "~225MB", "tomato": "~2GB", "birds": "~2.8GB"}
+            st.caption(f"Folder is empty. Download this dataset straight "
+                       f"from Kaggle ({_sizes[ds_key]}, internet needed once); "
+                       f"it is organised into the folder automatically.")
+            if st.button("⬇️ Download dataset from Kaggle"):
+                with st.spinner("Downloading from Kaggle and organising "
+                                "the folders — this can take a while…"):
+                    try:
+                        _classes, _total = download_from_kaggle(ds_key, _root)
+                        st.success(f"Done: {_total} images in {_classes} "
+                                   f"classes. Now press Train & Compare.")
+                        st.rerun()
+                    except Exception as exc:
+                        st.error(f"Kaggle download failed: {exc}")
     max_per_class = st.slider("Max images per class (speed cap)", 20, 1000,
                               60 if ds_key == "birds" else 400, 20, disabled=demo)
     knn_k = st.slider("K neighbours (KNN, untuned)", 1, 21, 5, 2)

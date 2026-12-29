@@ -1,4 +1,4 @@
-# 👑 Team Venom — Recognition Dashboard
+# 👑 Recognition Dashboard
 
 One Streamlit dashboard for three image-recognition datasets — **Flowers**,
 **PlantVillage Tomato**, and **Birds (CUB-200-2011)**. Choose the dataset
